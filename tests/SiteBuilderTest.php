@@ -60,9 +60,7 @@ class SiteBuilderTest extends TestCase
     }
 
     /**
-     *
      * @test
-     *
      */
     public function page_metadata_contains_relative_path()
     {
