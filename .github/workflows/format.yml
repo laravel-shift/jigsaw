@@ -26,6 +26,12 @@ jobs:
       - name: Check for changed files
         run: echo "changes=$(git diff --quiet && echo 0 || echo 1)" >> $GITHUB_ENV
       - run: echo ${{ env.changes }}
+      - if: ${{ env.changes }}
+        run: echo 'changes!'
+      - if: ${{ !env.changes }}
+        run: echo 'no changes!'
+      - if: ${{ !!env.changes }}
+        run: echo 'changes!'
       - name: Commit fixes
         if: ${{ env.changes }}
         run: |
@@ -33,5 +39,5 @@ jobs:
           git config --global user.email github-actions[bot]@users.noreply.github.com
           git commit --all --message="Format
 
-          $(${{ steps.format.outputs.report }}) | awk '{$1=$1};1' | sed '$d' | sed '$d'"
+          $(echo '${{ steps.format.outputs.report }})' | awk '{$1=$1};1' | sed '$d' | sed '$d'"
           git push
