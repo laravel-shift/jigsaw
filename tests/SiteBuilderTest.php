@@ -59,7 +59,9 @@ class SiteBuilderTest extends TestCase
         );
     }
 
-    /** @test */
+    /**
+     * @test
+     */
     public function page_metadata_contains_relative_path()
     {
         $files = $this->setupSource(['nested' => ['page.blade.php' => '{{ $page->getRelativePath() }}']]);
