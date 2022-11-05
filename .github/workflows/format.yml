@@ -39,5 +39,5 @@ jobs:
           git config --global user.email github-actions[bot]@users.noreply.github.com
           git commit --all --message="Format
 
-          $(echo '${{ steps.format.outputs.report }})' | awk '{$1=$1};1' | sed '$d' | sed '$d'"
+          $(echo "${{ steps.format.outputs.report }})" | awk '{$1=$1};1' | sed '$d' | sed '$d'"
           git push
