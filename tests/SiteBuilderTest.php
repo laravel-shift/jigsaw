@@ -68,6 +68,7 @@ class SiteBuilderTest extends TestCase
 
           $this->buildSite($files, [], $pretty = true);
 
+
         $this->assertEquals(
             'nested',
             $this->clean($files->getChild('build/nested/page/index.html')->getContent()),
