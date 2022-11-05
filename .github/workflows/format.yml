@@ -24,7 +24,7 @@ jobs:
           composer format >> $GITHUB_OUTPUT
           echo $delimiter >> $GITHUB_OUTPUT
       - name: Check for fixed files
-        run: echo "changed=$(git diff --quiet && echo true || echo false)" >> $GITHUB_ENV
+        run: echo "changed=$(git diff --quiet && echo false || echo true)" >> $GITHUB_ENV
       - name: Commit changes
         if: ${{ env.changed == 'true' }}
         run: |
