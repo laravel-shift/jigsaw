@@ -13,7 +13,6 @@ class SiteBuilderTest extends TestCase
     {
         $files = vfsStream::setup('virtual', null, [
 
-
             'build' => [
                 'old.blade.php' => 'Old file',
             ],
