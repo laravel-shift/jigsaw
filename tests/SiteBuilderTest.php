@@ -12,7 +12,6 @@ class SiteBuilderTest extends TestCase
     public function destination_directory_is_deleted_when_building_site()
     {
         $files = vfsStream::setup('virtual', null, [
-
             'build' => [
                 'old.blade.php' => 'Old file',
             ],
