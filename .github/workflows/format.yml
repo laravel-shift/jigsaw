@@ -23,17 +23,10 @@ jobs:
           echo "report<<${delimiter}" >> $GITHUB_OUTPUT
           composer format >> $GITHUB_OUTPUT
           echo $delimiter >> $GITHUB_OUTPUT
-      - name: Check for changed files
-        run: echo "changes=$(git diff --quiet && echo 0 || echo 1)" >> $GITHUB_ENV
-      - run: echo ${{ env.changes }}
-      - if: ${{ env.changes }}
-        run: echo 'changes!'
-      - if: ${{ !env.changes }}
-        run: echo 'no changes!'
-      - if: ${{ !!env.changes }}
-        run: echo 'changes!'
-      - name: Commit fixes
-        if: ${{ env.changes }}
+      - name: Check for fixed files
+        run: echo "changed=$(git diff --quiet && echo true || echo false)" >> $GITHUB_ENV
+      - name: Commit changes
+        if: ${{ env.changed }}
         run: |
           git config --global user.name github-actions
           git config --global user.email github-actions[bot]@users.noreply.github.com
