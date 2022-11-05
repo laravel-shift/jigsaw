@@ -66,8 +66,7 @@ class SiteBuilderTest extends TestCase
     {
         $files = $this->setupSource(['nested' => ['page.blade.php' => '{{ $page->getRelativePath() }}']]);
 
-          $this->buildSite($files, [], $pretty = true);
-
+        $this->buildSite($files, [], $pretty = true);
 
         $this->assertEquals(
             'nested',
