@@ -32,5 +32,6 @@ jobs:
           git config --global user.email github-actions[bot]@users.noreply.github.com
           # awk trims leading and trailing whitespace from each line, sed removes the last two lines
           summary="$(echo '${{ steps.format.outputs.summary }})' | awk '{$1=$1};1' | sed '$d' | sed '$d')"
-          git commit --all -m Format -m $summary
+          git add .
+          git commit -m Format -m $summary
           git push
