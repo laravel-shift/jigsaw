@@ -17,7 +17,11 @@ jobs:
           php-version: 8.1
       - uses: ramsey/composer-install@v2
       - id: format
-        run: echo "report=$(composer format)" >> $GITHUB_OUTPUT
+        run: |
+          delimiter=$RANDOM
+          echo "report<<${delimiter}" >> $GITHUB_OUTPUT
+          composer format >> $GITHUB_OUTPUT
+          echo $delimiter >> $GITHUB_OUTPUT
       - run: echo "changes=$(git diff --quiet && echo 0 || echo 1)" >> $GITHUB_ENV
       - if: ${{ env.changes }}
         run: |

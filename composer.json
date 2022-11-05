@@ -52,7 +52,7 @@
         "jigsaw"
     ],
     "scripts": {
-        "format" : "php-cs-fixer fix --verbose"
+        "format" : "php-cs-fixer fix --verbose --ansi"
     },
     "config": {
         "optimize-autoloader": true,
